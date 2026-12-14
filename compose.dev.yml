@@ -1,0 +1,7 @@
+# Development only: also publish the API on the host (for /docs with ENVIRONMENT=development, or scripts).
+#   docker compose -f docker-compose.yml -f compose.dev.yml up -d
+# Requests on :8000 bypass nginx's body-size and rate limits; do not use this file on a shared host.
+services:
+  api:
+    ports:
+      - "127.0.0.1:8000:8000"

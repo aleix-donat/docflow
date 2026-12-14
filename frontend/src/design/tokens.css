@@ -1,0 +1,160 @@
+/*
+  docflow design tokens — the single source of truth for colour, type, space and motion.
+  See frontend/DESIGN.md for the rationale and usage rules.
+
+  Identity in one line: a precise instrument for checking money documents. Warm stone paper, graphite chrome,
+  petrol as the only action colour, numbers set in a monospace you can audit, status shown by shape + word.
+*/
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/public-sans/index.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  color-scheme: light;
+
+  /* ---- surfaces (light) */
+  --bg: #f2f1ec;
+  --surface: #ffffff;
+  --surface-raised: #fbfaf7;
+  --surface-sunken: #e9e7e1;
+  --line: #dddad2;
+  --line-strong: #bdb9ae;
+  --overlay: rgb(18 22 25 / 0.42);
+
+  /* ---- text */
+  --text: #15181b;
+  --text-2: #4a4f56;
+  --text-3: #63686f; /* >= 4.5:1 on --bg, --surface and --surface-sunken */
+  --text-inverse: #f3f2ee;
+
+  /* ---- action colour (petrol). Used for interaction only: buttons, links, focus, selection. */
+  --primary: #0b5f66;
+  --primary-hover: #084c52;
+  --primary-soft: #e2eded;
+  --primary-line: #9cc3c4;
+  --on-primary: #ffffff;
+  --focus: #0b5f66;
+
+  /* ---- chrome (sidebar) */
+  --chrome: #13171a;
+  --chrome-2: #1c2125;
+  --chrome-line: #2a3035;
+  --chrome-text: #d5d9dc;
+  --chrome-muted: #8a9298;
+  --chrome-active: #5fb7bc;
+
+  /* ---- status: reserved for state, always paired with a glyph and a word */
+  --ok: #23764a;
+  --on-ok: #ffffff;
+  --ok-soft: #e4f1e9;
+  --warn: #8a5700;
+  --warn-soft: #f8edd6;
+  --warn-mark: #d4920f;
+  --err: #b3261e;
+  --err-soft: #f9e4e1;
+  --info: #3b5a74;
+  --info-soft: #e5ecf2;
+  --neutral: #6b7078;
+  --neutral-soft: #ecebe7;
+
+  /* ---- data visualisation (validated: scripts/validate_palette.js, light vs #ffffff) */
+  --series-1: #008f8c; /* received */
+  --series-2: #b8692e; /* decided */
+  --grid: #e7e4dd;
+
+  /* ---- type */
+  --font-display: "Archivo Variable", "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Public Sans Variable", "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --fs-hero: 44px;
+  --fs-title: 26px;
+  --fs-section: 15px;
+  --fs-body: 14px;
+  --fs-small: 12.5px;
+  --fs-micro: 11.5px;
+
+  /* ---- space (4px grid) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+
+  /* ---- shape: crisp, never pill-shaped */
+  --r-sm: 3px;
+  --r-md: 5px;
+  --r-lg: 8px;
+  --shadow-pop: 0 1px 0 rgb(0 0 0 / 0.04), 0 8px 24px -6px rgb(18 22 25 / 0.22);
+
+  /* ---- layout */
+  --sidebar-w: 252px;
+  --rail-w: 64px;
+  --topbar-h: 56px;
+  --content-max: 1360px;
+
+  /* ---- motion: short and functional */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1214;
+    --surface: #161a1d;
+    --surface-raised: #1b2023;
+    --surface-sunken: #0c0e10;
+    --line: #272d32;
+    --line-strong: #3b434a;
+    --overlay: rgb(0 0 0 / 0.6);
+
+    --text: #e7e9eb;
+    --text-2: #aab1b7;
+    --text-3: #7d868d;
+    --text-inverse: #15181b;
+
+    --primary: #46aab1;
+    --primary-hover: #63bfc5;
+    --primary-soft: #133033;
+    --primary-line: #2b5f63;
+    --on-primary: #071416;
+    --focus: #63bfc5;
+
+    --chrome: #0b0e10;
+    --chrome-2: #14181b;
+    --chrome-line: #22282c;
+
+    --ok: #5cbb86;
+    --on-ok: #08160e;
+    --ok-soft: #132a1e;
+    --warn: #e2a63f;
+    --warn-soft: #2e2512;
+    --warn-mark: #e2a63f;
+    --err: #f07b70;
+    --err-soft: #331816;
+    --info: #94b3cd;
+    --info-soft: #18232d;
+    --neutral: #9aa1a7;
+    --neutral-soft: #1f2428;
+
+    /* validated vs #161a1d */
+    --series-1: #1b9aa3;
+    --series-2: #d27a36;
+    --grid: #22282c;
+
+    --shadow-pop: 0 1px 0 rgb(0 0 0 / 0.3), 0 10px 30px -6px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+  }
+}

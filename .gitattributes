@@ -1,0 +1,11 @@
+# Text files use LF in the repository, on every platform.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# Keep generated documents and images byte-for-byte: a line-ending conversion would corrupt PDF offsets.
+# (These come after the rule above because the last matching rule wins.)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

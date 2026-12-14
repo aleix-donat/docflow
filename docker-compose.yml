@@ -1,0 +1,118 @@
+# Local demo stack: PostgreSQL, migrations, API, worker and web UI.
+#   cp .env.example .env   # then set JWT_SECRET, POSTGRES_PASSWORD, APP_DB_PASSWORD (and ANTHROPIC_API_KEY for real AI)
+#   docker compose up --build
+# UI and API: http://localhost:8080 (the API is only reachable through nginx).
+# Development: docker compose -f docker-compose.yml -f compose.dev.yml up  also publishes the API on :8000.
+
+x-app-env: &app-env
+  # Production by default: placeholder secrets are rejected and /docs is off.
+  # Set ENVIRONMENT=development in .env for local experiments.
+  ENVIRONMENT: ${ENVIRONMENT:-production}
+  # Trust X-Forwarded-For only from the nginx container, so rate limits see real client IPs
+  # and a client cannot spoof its address by sending the header itself.
+  FORWARDED_ALLOW_IPS: 172.28.0.10
+  DATABASE_URL: postgresql+psycopg://app_user:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@db:5432/docautomation
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+  LLM_MODE: ${LLM_MODE:-mock}
+  LLM_MODEL: ${LLM_MODEL:-claude-opus-5-5}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+  STORAGE_DIR: /data/uploads
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  ALLOW_SELF_APPROVAL: ${ALLOW_SELF_APPROVAL:-false}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: docautomation
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d docautomation"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Not published to the host: only the app containers can reach the database.
+
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      # Schema changes run as the database owner; the app itself uses a least-privilege role.
+      # Only the database URL: migrations need no JWT secret or API key.
+      DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/docautomation
+    depends_on:
+      db: { condition: service_healthy }
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 512m
+    restart: "no"
+
+  api:
+    build: ./backend
+    environment: *app-env
+    volumes:
+      - uploads:/data/uploads
+    # Not published: clients go through nginx (body size and rate limits). See compose.dev.yml.
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    read_only: true
+    # Bounded: multipart uploads are spooled here (at most 4 inspections of <= 10 MB at a time).
+    tmpfs: ["/tmp:size=256m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    # Up to MAX_CONCURRENT_PDF_INSPECTIONS (4) parser processes of PDF_PARSE_MEMORY_MB (512) each, plus the app.
+    mem_limit: 3g
+    pids_limit: 256
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment: *app-env
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 1g
+    pids_limit: 128
+    healthcheck: { disable: true }
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [api]
+    networks:
+      default:
+        ipv4_address: 172.28.0.10
+    read_only: true
+    # Bounded so slow or oversized request bodies buffered by nginx cannot take host memory.
+    tmpfs: ["/tmp:size=128m", "/var/cache/nginx:size=128m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 384m
+    pids_limit: 64
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  pgdata:
+  uploads:
