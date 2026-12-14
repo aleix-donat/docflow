@@ -76,7 +76,8 @@ Warning seen: PyJWT `InsecureKeyLengthWarning`, raised on purpose by a test that
 
 ## Not tested
 
-- The GitHub Actions workflow (not pushed anywhere).
+- The GitHub Actions workflow: the code is on GitHub, but the result of its first run has not been checked.
+- The quickstart scripts on macOS and Linux (`scripts/quickstart.sh` was run on Windows with Git Bash only).
 - Real Claude on real, messy documents and the server-side refusal fallback. Real Claude has been run on the 30 synthetic documents and, through the full Docker pipeline, on the 9 demo documents (scanned page included); nothing real has been tried.
 - The CSV opened in Excel or Sheets (the formula escaping is tested on the file's content, not in a spreadsheet program).
 - Load beyond ~50 documents and long-running soak tests.

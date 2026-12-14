@@ -132,8 +132,9 @@ documentation, including the known limitations, are in the repository."
 ## After recording
 
 - Edit only what is needed (cuts and, if you like, subtitles).
-- Do not commit the video to the repository (it is large): upload it as "unlisted" to YouTube or Loom and put the
-  link at the top of the README.
+- The repository already contains a short silent demo with on-screen labels, `docs/DocFlow_demo.mp4`. A narrated
+  video would be larger: upload it as "unlisted" to YouTube or Loom and link it from the README instead of
+  committing it.
 - Recording with real Claude is more convincing: the AI note under "Classified as" is written by the model (for
   example, that the stated total was extracted as written). Switch `LLM_MODE` back to `mock` afterwards if you do
   not want every reset to cost money.

@@ -4,6 +4,15 @@ Format based on Keep a Changelog. Versions follow SemVer.
 
 ## [0.1.0] — 2026-12-12 (unreleased prototype)
 
+### Added (getting started)
+- `scripts/quickstart.sh` (macOS, Linux, Git Bash) and `scripts/quickstart.ps1` (Windows): one command from a fresh
+  download to a running demo. They check Docker, create `.env` with random secrets if none exists, start the stack,
+  create the demo users and load the nine sample documents. They never overwrite `.env` or delete data.
+- README rewritten for newcomers: what it is, a demo-video link, requirements, the five-minute start, a guided tour of
+  the sample documents, screenshots and a troubleshooting table.
+- `docs/DocFlow_demo.mp4` (silent demo with on-screen labels) and `docs/images/` screenshots.
+- `.gitattributes`: PDFs are binary and text files use LF, so line-ending conversion cannot corrupt the sample PDFs.
+
 ### Changed
 - Frontend test runner updated to vitest 5 after `npm audit` reported advisories (tinypool, @vitest/mocker) in the
   development-only dependency; `npm audit` is back to 0 findings and the 34 frontend tests still pass.

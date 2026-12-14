@@ -36,7 +36,7 @@ State as of 2026-12-12. This is a working prototype, not a production-ready or f
 
 | Item | Why not verified | How to verify |
 |---|---|---|
-| `.github/workflows/ci.yml` | No git; nothing was pushed (pushing needs the owner's authorization) | Push to a branch and watch the run |
+| `.github/workflows/ci.yml` | The repository is on GitHub, but the result of the first run has not been checked | Open the Actions tab of the repository and read the first run |
 | Real Claude on messy, real-world documents; the server-side refusal fallback | Real Claude has run on 30 synthetic documents (Haiku 98.5%, Opus 100%) and through the full Docker pipeline on the 9 demo documents, scanned page included. Real calls cost money | Try a few real, anonymised documents; watch for refusals |
 | UI in Firefox and Safari | Only a Chromium-based pane was used | Open the review screen in both; the PDF viewer is the browser's own |
 
