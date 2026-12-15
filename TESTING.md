@@ -72,11 +72,12 @@ with the same key. The API is mocked.
 | `docker compose up --build` (Docker Desktop 29.10, WSL2) | all services up; migrations applied; 9 samples processed with the same outcomes; UI through nginx with the production CSP works, no console errors; non-root, read-only, DB not published, the API's interactive docs are off in production (`/openapi.json` is 404; nginx answers `/docs` with the app shell); after the round-6 fixes: API not published, nginx 429 + `Retry-After`, review flow end to end through nginx |
 | 3 workers in Docker, 54 concurrent uploads (with `Retry-After` back-off) | all succeeded first time, 19/18/17 per worker, nothing processed twice |
 
+GitHub Actions: the owner reported all workflow runs green on 2026-12-15; the assistant did not read the logs.
+
 Warning seen: PyJWT `InsecureKeyLengthWarning`, raised on purpose by a test that forges a token with a short key.
 
 ## Not tested
 
-- The GitHub Actions workflow: the code is on GitHub, but the result of its first run has not been checked.
 - The quickstart scripts on macOS and Linux (`scripts/quickstart.sh` was run on Windows with Git Bash only).
 - Real Claude on real, messy documents and the server-side refusal fallback. Real Claude has been run on the 30 synthetic documents and, through the full Docker pipeline, on the 9 demo documents (scanned page included); nothing real has been tried.
 - The CSV opened in Excel or Sheets (the formula escaping is tested on the file's content, not in a spreadsheet program).

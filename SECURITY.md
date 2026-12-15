@@ -231,4 +231,4 @@ code only, and nothing has been tested against real attackers or a real deployme
 - **Audit trail append-only only on PostgreSQL.** Migration `0002` adds triggers that reject UPDATE, DELETE and
   TRUNCATE on `audit_events`; a database owner can still drop them. SQLite (tests only) has no such protection.
 - No TLS in the compose setup, no MFA, no password reset flow, no account lockout beyond rate limiting.
-- The CI workflow has not been executed (not pushed). Docker Compose has been run locally (see TESTING.md).
+- The CI workflow runs on GitHub; the owner reported its runs green on 2026-12-15 (the assistant has not read the logs). Docker Compose has been run locally (see TESTING.md).

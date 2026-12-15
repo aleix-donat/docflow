@@ -4,6 +4,9 @@ Format based on Keep a Changelog. Versions follow SemVer.
 
 ## [0.1.0] — 2026-12-12 (unreleased prototype)
 
+### Verified
+- GitHub Actions: the owner reported all workflow runs green on 2026-12-15 (read by the owner; the assistant did not see the logs).
+
 ### Added (getting started)
 - `scripts/quickstart.sh` (macOS, Linux, Git Bash) and `scripts/quickstart.ps1` (Windows): one command from a fresh
   download to a running demo. They check Docker, create `.env` with random secrets if none exists, start the stack,

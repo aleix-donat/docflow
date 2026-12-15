@@ -24,8 +24,8 @@ upload PDF ─► check the file ─► private storage ─► job queue
 ```
 
 **Status: a working prototype, not a production product.** It has been tested only on made-up documents. The backend
-and frontend test suites pass, and the whole stack has been run end to end in Docker. The GitHub Actions workflow is in
-the repository, but its first run on GitHub has not been checked yet. See [HANDOFF.md](HANDOFF.md) for what is and is
+and frontend test suites pass, and the whole stack has been run end to end in Docker. The GitHub Actions workflow
+runs the same checks on every push; the repository owner confirmed all its runs were green on 2026-12-15. See [HANDOFF.md](HANDOFF.md) for what is and is
 not verified.
 
 ## Try it in 5 minutes
