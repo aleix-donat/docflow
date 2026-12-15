@@ -14,7 +14,9 @@
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\scripts\quickstart.ps1
 #>
-$ErrorActionPreference = "Stop"
+# "Continue", not "Stop": Windows PowerShell 5.1 turns anything a native program (docker) writes to its error stream,
+# including normal build progress, into a terminating error. Every step below checks its own result instead.
+$ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $api = "http://localhost:8080/api/v1"
@@ -89,10 +91,13 @@ $pw = ($line -split "\s+")[-1]
 [IO.File]::WriteAllText($passwordFile, $pw)
 
 function Get-Token([string]$email) {
-  $body = @{ email = $email; password = $pw } | ConvertTo-Json
-  (Invoke-RestMethod -Method Post "$api/auth/login" -ContentType "application/json" -Body $body).access_token
+  try {
+    $body = @{ email = $email; password = $pw } | ConvertTo-Json
+    (Invoke-RestMethod -Method Post "$api/auth/login" -ContentType "application/json" -Body $body).access_token
+  } catch { $null }
 }
 $up = Get-Token "uploader@demo.local"
+if (-not $up) { Fail "Could not sign in as the demo uploader." }
 
 # The clean invoice goes first so the later copy is detected as its duplicate.
 $files = Get-ChildItem (Join-Path $root "samples") -Filter *.pdf | Sort-Object { $_.Name -ne "invoice_clean.pdf" }, Name
@@ -105,8 +110,10 @@ foreach ($f in $files) {
 Write-Host "   Waiting for the worker to read them..."
 $h = @{ Authorization = "Bearer $(Get-Token 'reviewer@demo.local')" }
 for ($i = 0; $i -lt 60; $i++) {
-  $s = Invoke-RestMethod "$api/dashboard/stats" -Headers $h
-  if (($s.by_status.queued + $s.by_status.processing) -eq 0) { break }
+  try {
+    $s = Invoke-RestMethod "$api/dashboard/stats" -Headers $h
+    if (($s.by_status.queued + $s.by_status.processing) -eq 0) { break }
+  } catch { }
   Start-Sleep 2
 }
 
