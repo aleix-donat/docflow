@@ -11,6 +11,7 @@ Format based on Keep a Changelog. Versions follow SemVer.
 - README rewritten for newcomers: what it is, a demo-video link, requirements, the five-minute start, a guided tour of
   the sample documents, screenshots and a troubleshooting table.
 - `docs/DocFlow_demo.mp4` (silent demo with on-screen labels) and `docs/images/` screenshots.
+- `LICENSE`: MIT.
 - `.gitattributes`: PDFs are binary and text files use LF, so line-ending conversion cannot corrupt the sample PDFs.
 
 ### Changed

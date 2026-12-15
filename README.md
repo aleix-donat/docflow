@@ -207,6 +207,13 @@ stops above `--max-docs` (default 40). It never prints the key and writes only m
 `backend/evals/results/`. The documents are fictitious, so these numbers say how well extraction works on clean
 synthetic pages, not on real-world scans.
 
+## License
+
+DocFlow is released under the [MIT License](LICENSE): you may use, copy, modify and distribute it, including for
+commercial use, as long as the copyright notice is kept. It comes with no warranty, and it is a prototype that has
+only been tested on synthetic documents (see the status above). The libraries and fonts it uses keep their own
+licenses.
+
 ## Documentation
 
 | File | Contents |
@@ -215,6 +222,7 @@ synthetic pages, not on real-world scans.
 | [SECURITY.md](SECURITY.md) | Threat model, controls, known risks |
 | [TESTING.md](TESTING.md) | Test suites, how to run them, latest results |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Local setup, configuration, conventions |
+| [LICENSE](LICENSE) | MIT License |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [HANDOFF.md](HANDOFF.md) | State of the work, unverified items, next steps, model allocation |
 | [docs/DocFlow_project_guide.pdf](docs/DocFlow_project_guide.pdf) | Five-page guide to explain the project to anyone: what it does, the tools and languages used, plain-words glossary, security, measured results, limits and likely questions |
